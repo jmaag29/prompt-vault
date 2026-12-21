@@ -1,11 +1,13 @@
 const form = document.getElementById("prompt-form");
 const titleInput = document.getElementById("prompt-title");
+const categoryInput = document.getElementById("prompt-category");
 const bodyInput = document.getElementById("prompt-body");
 const list = document.getElementById("prompt-list");
 
 const defaultPrompts = [
   {
     title: "Cold Email Rewriter",
+    category: "Writing",
     body: "Rewrite this email to be 3 sentences max, sharp, and human."
   }
 ];
@@ -33,6 +35,10 @@ function renderPrompts() {
     const card = document.createElement("div");
     card.className = "prompt-card";
 
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = p.category || "General";
+
     const h2 = document.createElement("h2");
     h2.textContent = p.title;
 
@@ -56,14 +62,18 @@ function renderPrompts() {
     });
 
     actions.append(copyBtn, delBtn);
-    card.append(h2, body, actions);
+    card.append(tag, h2, body, actions);
     list.appendChild(card);
   });
 }
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  prompts.unshift({ title: titleInput.value.trim(), body: bodyInput.value.trim() });
+  prompts.unshift({
+    title: titleInput.value.trim(),
+    category: categoryInput.value,
+    body: bodyInput.value.trim()
+  });
   localStorage.setItem("prompts", JSON.stringify(prompts));
   form.reset();
   renderPrompts();

@@ -57,3 +57,24 @@ input, textarea {
   background: #ef4444;
   color: #ffffff;
 }
+
+select {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.tag {
+  display: inline-block;
+  background: #0ea5e9;
+  color: #082f49;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
