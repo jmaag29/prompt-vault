@@ -29,7 +29,7 @@ function copyText(text, btn) {
 
 function renderPrompts() {
   list.innerHTML = "";
-  prompts.forEach((p) => {
+  prompts.forEach((p, index) => {
     const card = document.createElement("div");
     card.className = "prompt-card";
 
@@ -39,11 +39,24 @@ function renderPrompts() {
     const body = document.createElement("p");
     body.textContent = p.body;
 
-    const btn = document.createElement("button");
-    btn.textContent = "Copy Prompt";
-    btn.addEventListener("click", () => copyText(p.body, btn));
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
 
-    card.append(h2, body, btn);
+    const copyBtn = document.createElement("button");
+    copyBtn.textContent = "Copy Prompt";
+    copyBtn.addEventListener("click", () => copyText(p.body, copyBtn));
+
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "Delete";
+    delBtn.className = "delete-btn";
+    delBtn.addEventListener("click", () => {
+      prompts.splice(index, 1);
+      localStorage.setItem("prompts", JSON.stringify(prompts));
+      renderPrompts();
+    });
+
+    actions.append(copyBtn, delBtn);
+    card.append(h2, body, actions);
     list.appendChild(card);
   });
 }
