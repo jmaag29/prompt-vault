@@ -4,6 +4,9 @@ const categoryInput = document.getElementById("prompt-category");
 const bodyInput = document.getElementById("prompt-body");
 const submitBtn = form.querySelector('button[type="submit"]');
 const list = document.getElementById("prompt-list");
+const exportBtn = document.getElementById("export-btn");
+const importBtn = document.getElementById("import-btn");
+const importFile = document.getElementById("import-file");
 
 const defaultPrompts = [
   {
@@ -105,6 +108,37 @@ form.addEventListener("submit", (e) => {
   localStorage.setItem("prompts", JSON.stringify(prompts));
   form.reset();
   renderPrompts();
+});
+
+exportBtn.addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(prompts, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "prompt-vault-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+importBtn.addEventListener("click", () => importFile.click());
+
+importFile.addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+      if (!Array.isArray(imported)) throw new Error("Not a list");
+      prompts = imported;
+      localStorage.setItem("prompts", JSON.stringify(prompts));
+      renderPrompts();
+    } catch {
+      alert("Invalid JSON backup file.");
+    }
+  };
+  reader.readAsText(file);
+  importFile.value = "";
 });
 
 renderPrompts();
