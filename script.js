@@ -7,6 +7,8 @@ const list = document.getElementById("prompt-list");
 const exportBtn = document.getElementById("export-btn");
 const importBtn = document.getElementById("import-btn");
 const importFile = document.getElementById("import-file");
+const searchInput = document.getElementById("search-input");
+const filterCategory = document.getElementById("filter-category");
 
 const defaultPrompts = [
   {
@@ -36,7 +38,29 @@ function copyText(text, btn) {
 
 function renderPrompts() {
   list.innerHTML = "";
-  prompts.forEach((p, index) => {
+  const query = searchInput.value.trim().toLowerCase();
+  const activeCat = filterCategory.value;
+
+  const visible = prompts
+    .map((p, index) => ({ p, index }))
+    .filter(({ p }) => {
+      const cat = p.category || "General";
+      const matchesCat = activeCat === "All" || cat === activeCat;
+      const matchesText =
+        p.title.toLowerCase().includes(query) ||
+        p.body.toLowerCase().includes(query);
+      return matchesCat && matchesText;
+    });
+
+  if (visible.length === 0) {
+    const msg = document.createElement("p");
+    msg.className = "empty-msg";
+    msg.textContent = "No prompts match your search.";
+    list.appendChild(msg);
+    return;
+  }
+
+  visible.forEach(({ p, index }) => {
     const card = document.createElement("div");
     card.className = "prompt-card";
 
@@ -140,5 +164,8 @@ importFile.addEventListener("change", (e) => {
   reader.readAsText(file);
   importFile.value = "";
 });
+
+searchInput.addEventListener("input", renderPrompts);
+filterCategory.addEventListener("change", renderPrompts);
 
 renderPrompts();
