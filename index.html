@@ -8,11 +8,21 @@
   <body>
     <h1>AI Prompt Vault</h1>
     <p>My go-to prompts, ready in one click.</p>
-    <div class="prompt-card">
-      <h2>Cold Email Rewriter</h2>
-      <p id="prompt-text">Rewrite this email to be 3 sentences max, sharp, and human.</p>
-      <button id="copy-btn">Copy Prompt</button>
+
+    <form id="prompt-form">
+      <input id="prompt-title" type="text" placeholder="Prompt title (e.g. X Thread Hook)" required />
+      <textarea id="prompt-body" rows="3" placeholder="Paste your prompt here..." required></textarea>
+      <button type="submit">Save Prompt</button>
+    </form>
+
+    <div id="prompt-list">
+      <div class="prompt-card">
+        <h2>Cold Email Rewriter</h2>
+        <p id="prompt-text">Rewrite this email to be 3 sentences max, sharp, and human.</p>
+        <button id="copy-btn">Copy Prompt</button>
+      </div>
     </div>
+
     <script src="script.js"></script>
   </body>
 </html>

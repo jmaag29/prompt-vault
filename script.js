@@ -1,7 +1,18 @@
-const btn = document.getElementById("copy-btn");
-const text = document.getElementById("prompt-text").innerText;
+const form = document.getElementById("prompt-form");
+const titleInput = document.getElementById("prompt-title");
+const bodyInput = document.getElementById("prompt-body");
+const list = document.getElementById("prompt-list");
 
-btn.addEventListener("click", () => {
+const defaultPrompts = [
+  {
+    title: "Cold Email Rewriter",
+    body: "Rewrite this email to be 3 sentences max, sharp, and human."
+  }
+];
+
+let prompts = JSON.parse(localStorage.getItem("prompts")) || defaultPrompts;
+
+function copyText(text, btn) {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text);
   } else {
@@ -14,4 +25,35 @@ btn.addEventListener("click", () => {
   }
   btn.innerText = "Copied!";
   setTimeout(() => (btn.innerText = "Copy Prompt"), 1500);
+}
+
+function renderPrompts() {
+  list.innerHTML = "";
+  prompts.forEach((p) => {
+    const card = document.createElement("div");
+    card.className = "prompt-card";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = p.title;
+
+    const body = document.createElement("p");
+    body.textContent = p.body;
+
+    const btn = document.createElement("button");
+    btn.textContent = "Copy Prompt";
+    btn.addEventListener("click", () => copyText(p.body, btn));
+
+    card.append(h2, body, btn);
+    list.appendChild(card);
+  });
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  prompts.unshift({ title: titleInput.value.trim(), body: bodyInput.value.trim() });
+  localStorage.setItem("prompts", JSON.stringify(prompts));
+  form.reset();
+  renderPrompts();
 });
+
+renderPrompts();

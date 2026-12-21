@@ -25,3 +25,20 @@ button {
   cursor: pointer;
   margin-top: 12px;
 }
+
+#prompt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+input, textarea {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 15px;
+}
