@@ -9,6 +9,12 @@
     <h1>AI Prompt Vault</h1>
     <p>My go-to prompts, ready in one click.</p>
 
+    <div class="toolbar">
+      <button type="button" id="export-btn" class="secondary-btn">Export JSON</button>
+      <button type="button" id="import-btn" class="secondary-btn">Import JSON</button>
+      <input type="file" id="import-file" accept=".json" hidden />
+    </div>
+
     <form id="prompt-form">
       <input id="prompt-title" type="text" placeholder="Prompt title (e.g. X Thread Hook)" required />
       <select id="prompt-category">
