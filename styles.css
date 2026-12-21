@@ -74,3 +74,18 @@ input, textarea {
   color: #f8fafc;
   margin-top: 0;
 }
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+#search-input {
+  flex: 1;
+}
+
+.empty-msg {
+  color: #94a3b8;
+  margin-top: 24px;
+}
