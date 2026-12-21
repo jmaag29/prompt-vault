@@ -1,16 +1,20 @@
 const form = document.getElementById("prompt-form");
 const titleInput = document.getElementById("prompt-title");
+const categoryInput = document.getElementById("prompt-category");
 const bodyInput = document.getElementById("prompt-body");
+const submitBtn = form.querySelector('button[type="submit"]');
 const list = document.getElementById("prompt-list");
 
 const defaultPrompts = [
   {
     title: "Cold Email Rewriter",
+    category: "Writing",
     body: "Rewrite this email to be 3 sentences max, sharp, and human."
   }
 ];
 
 let prompts = JSON.parse(localStorage.getItem("prompts")) || defaultPrompts;
+let editingIndex = null;
 
 function copyText(text, btn) {
   if (navigator.clipboard) {
@@ -33,6 +37,10 @@ function renderPrompts() {
     const card = document.createElement("div");
     card.className = "prompt-card";
 
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = p.category || "General";
+
     const h2 = document.createElement("h2");
     h2.textContent = p.title;
 
@@ -46,24 +54,54 @@ function renderPrompts() {
     copyBtn.textContent = "Copy Prompt";
     copyBtn.addEventListener("click", () => copyText(p.body, copyBtn));
 
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.className = "edit-btn";
+    editBtn.addEventListener("click", () => {
+      editingIndex = index;
+      titleInput.value = p.title;
+      categoryInput.value = p.category || "Writing";
+      bodyInput.value = p.body;
+      submitBtn.textContent = "Update Prompt";
+      titleInput.focus();
+    });
+
     const delBtn = document.createElement("button");
     delBtn.textContent = "Delete";
     delBtn.className = "delete-btn";
     delBtn.addEventListener("click", () => {
       prompts.splice(index, 1);
+      if (editingIndex === index) {
+        editingIndex = null;
+        form.reset();
+        submitBtn.textContent = "Save Prompt";
+      }
       localStorage.setItem("prompts", JSON.stringify(prompts));
       renderPrompts();
     });
 
-    actions.append(copyBtn, delBtn);
-    card.append(h2, body, actions);
+    actions.append(copyBtn, editBtn, delBtn);
+    card.append(tag, h2, body, actions);
     list.appendChild(card);
   });
 }
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  prompts.unshift({ title: titleInput.value.trim(), body: bodyInput.value.trim() });
+  const entry = {
+    title: titleInput.value.trim(),
+    category: categoryInput.value,
+    body: bodyInput.value.trim()
+  };
+
+  if (editingIndex !== null) {
+    prompts[editingIndex] = entry;
+    editingIndex = null;
+    submitBtn.textContent = "Save Prompt";
+  } else {
+    prompts.unshift(entry);
+  }
+
   localStorage.setItem("prompts", JSON.stringify(prompts));
   form.reset();
   renderPrompts();
